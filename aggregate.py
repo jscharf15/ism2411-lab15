@@ -5,6 +5,7 @@
 
 import matplotlib.pyplot as plt
 import pandas as pd
+import seaborn as sns
 
 print(f"-----Exercise 1-----")
 df = pd.read_csv("data/clean_sales.csv")
@@ -45,11 +46,19 @@ plt.show()
 # which is 27.2% above the monthly average of $156,966.76.
 
 print(f"-----Exercise 3-----")
+# plt.figure(figsize=(8, 5))
+# plt.hist(df["revenue"], bins=20, color="steelblue")
+# plt.title("Distribution of Order Revenue")
+# plt.xlabel("Order Revenue ($)")
+# plt.ylabel("Number of Orders")
+# plt.tight_layout()
+# plt.savefig("charts/q3_order_distribution.png")
+# plt.show()
 plt.figure(figsize=(8, 5))
-plt.hist(df["revenue"], bins=20, color="steelblue",edgecolor="white")
+sns.histplot(data=df, x="revenue", bins=20, color="steelblue")
 plt.title("Distribution of Order Revenue")
-plt.xlabel("Order Revenue ($)")
-plt.ylabel("Number of Orders")
+plt.xlabel("Order revenue ($)")
+plt.ylabel("Number of orders")
 plt.tight_layout()
 plt.savefig("charts/q3_order_distribution.png")
 plt.show()
@@ -84,3 +93,8 @@ print(avg)
 # A horizontal bar chart makes category labels easy to read and ranks average order sizes clearly.
 
 print(f"-----Exercise 5-----")
+# Replaced Exercise 3 code.
+# In the Seaborn version, I noticed that there are black edges on the graph, compared to Matplotlib, where there are none.
+# I would say this is more visually and aesthetically pleasing because the bins are easier to tell apart.
+
+print(f"-----Exercise 6-----")
