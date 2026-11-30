@@ -45,3 +45,20 @@ plt.show()
 # which is 27.2% above the monthly average of $156,966.76.
 
 print(f"-----Exercise 3-----")
+plt.figure(figsize=(8, 5))
+plt.hist(df["revenue"], bins=20, color="steelblue",edgecolor="white")
+plt.title("Distribution of Order Revenue")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png")
+plt.show()
+print(f"Median order size: {df['revenue'].median():,.2f}")
+print(f"Mean order size: {df['revenue'].mean():,.2f}")
+
+# The distribution of order revenue is strongly right-skewed with a mean ($409.32) 
+# pulled well above the median ($144.99) by high-value orders, so a business analyst 
+# should rely on the median to represent a typical order while using the mean alongside 
+# it when evaluating total revenue impact.
+
+print(f"-----Exercise 4-----")
