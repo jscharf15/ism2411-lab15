@@ -129,6 +129,7 @@ summary = df.groupby("region").agg(
 summary["avg_order_value"] = (summary["total_revenue"] / summary["order_count"]).round(2)
 
 print(summary.to_string())
+
 # The South region has the highest order count at 1,465.
 # The North region has the highest average order value at $454.00.
 
