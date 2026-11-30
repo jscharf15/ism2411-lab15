@@ -1,7 +1,18 @@
 # Reflection
-# 1.
+# 1. A stranger would get the main finding quickly from the Q1 revenue chart, but
+#    not from the Q3 order distribution chart, because the heavy right skew crowds
+#    most orders into the first bins. I would add labeled lines for the median and
+#    mean so the skew is visible at a glance.
 # 2.
-# 3.
+#    Q1: South drove $605,454.95 in revenue, which is 28.6% above the regional
+#     average ($470,758.98).
+#    Q2: Month 12 drove $199,684.11 in revenue, which is 26.5% above the monthly
+#     average ($157,883.43).
+#    Q3: Order revenue has a mean of $409.32, which is 182.3% above the median order
+#     size of $144.99 due to high-value orders.
+# 3. Chaining .groupby(), .agg(), and parse_dates while keeping file paths
+#    straight was tricky at first. Double-checking those pandas steps and folder
+#    paths early made the rest of the lab go smoothly.
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -19,7 +30,7 @@ region_rev = (
     .sort_values("revenue", ascending=False)
 )
 
-plt.bar(region_rev["region"], region_rev["revenue"])
+plt.bar(region_rev["region"], region_rev["revenue"], color="steelblue")
 plt.title("Revenue by Region")
 plt.xlabel("Region")
 plt.ylabel("Revenue")
@@ -55,7 +66,7 @@ print(f"Peak is {peak_pct:.1f}% above average")
 
 print(f"-----Exercise 3-----")
 # Q3: Order size distribution
-# Business Question: What does a typical order look like, and should analyst describe it with the mean or median?
+# Business Question: What does a typical order look like, and should an analyst describe it with the mean or median?
 
 # plt.figure(figsize=(8, 5))
 # plt.hist(df["revenue"], bins=20, color="steelblue")
@@ -117,7 +128,9 @@ summary = df.groupby("region").agg(
 
 summary["avg_order_value"] = (summary["total_revenue"] / summary["order_count"]).round(2)
 
-print(summary)
+print(summary.to_string())
 # The South region has the highest order count at 1,465.
 # The North region has the highest average order value at $454.00.
 
+# -----Exercise 7-----
+# Done - comments added before each chart code
