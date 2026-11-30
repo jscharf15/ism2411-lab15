@@ -62,3 +62,25 @@ print(f"Mean order size: {df['revenue'].mean():,.2f}")
 # it when evaluating total revenue impact.
 
 print(f"-----Exercise 4-----")
+# What product category has the highest average order size? What is that average order size?
+
+avg = (
+    df.groupby("product_category")["revenue"]
+    .mean()
+    .sort_values()
+    .reset_index()
+)
+
+plt.figure(figsize=(9, 6))
+plt.barh(avg["product_category"], avg["revenue"], color="steelblue")
+plt.title("Average Order Size by Product Category")
+plt.xlabel("Average order size ($)")
+plt.ylabel("Product category")
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png")
+plt.show()
+print(avg)
+
+# A horizontal bar chart makes category labels easy to read and ranks average order sizes clearly.
+
+print(f"-----Exercise 5-----")
