@@ -49,18 +49,20 @@ print(f"-----Exercise 2-----")
 df = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
 df["month"] = df["order_date"].dt.month
 
-monthly_rev = df.groupby("month")["revenue"].sum()
-print(monthly_rev)
+monthly = df.groupby("month")["revenue"].sum().reset_index()
+print(monthly)
 
-plt.plot(monthly_rev.index, monthly_rev.values, marker="o", color="#006747")
+plt.figure(figsize=(10, 5))
+plt.plot(monthly["month"], monthly["revenue"], marker="o", linewidth=2, color="#006747")
 plt.xticks(range(1, 13))
 plt.title("Monthly Revenue Trend")
 plt.xlabel("Month")
 plt.ylabel("Revenue")
 plt.savefig("charts/q2_monthly_trend.png")
 plt.show()
-avg_month = monthly_rev.mean()
-peak_pct = (monthly_rev.max() / avg_month - 1) * 100
+
+avg_month = monthly["revenue"].mean()
+peak_pct = (monthly["revenue"].max() / avg_month - 1) * 100
 print(f"Average month: ${avg_month:,.2f}")
 print(f"Peak is {peak_pct:.1f}% above average")
 
@@ -80,7 +82,8 @@ print(f"-----Exercise 3-----")
 # plt.savefig("charts/q3_order_distribution.png")
 # plt.show()
 plt.figure(figsize=(8, 5))
-sns.histplot(data=df, x="revenue", bins=20, color="#006747")
+ax = sns.histplot(data=df, x="revenue", bins=20, color="#006747")
+ax.bar_label(ax.containers[0], padding=2)
 plt.title("Distribution of Order Revenue")
 plt.xlabel("Order revenue ($)")
 plt.ylabel("Number of orders")
@@ -107,7 +110,9 @@ avg = (
 )
 
 plt.figure(figsize=(9, 6))
-plt.barh(avg["product_category"], avg["revenue"], color="#006747")
+bars = plt.barh(avg["product_category"], avg["revenue"], color="#006747")
+plt.bar_label(bars, labels=[f"${v:,.2f}" for v in avg["revenue"]], padding=3)
+plt.xlim(0, avg["revenue"].max() * 1.15)
 plt.title("Average Order Size by Product Category")
 plt.xlabel("Average order size ($)")
 plt.ylabel("Product category")
