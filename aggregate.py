@@ -23,12 +23,9 @@ print(f"-----Exercise 1-----")
 # Business Question: Which region generates the most total revenue?
 df = pd.read_csv("data/clean_sales.csv")
 
-region_rev = (
-    df.groupby("region")["revenue"]
-    .sum()
-    .reset_index()
-    .sort_values("revenue", ascending=False)
-)
+print(df.head())
+
+region_rev = df.groupby("region")["revenue"].sum().reset_index().sort_values("revenue", ascending=False)
 
 plt.bar(region_rev["region"], region_rev["revenue"], color="steelblue")
 plt.title("Revenue by Region")
