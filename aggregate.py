@@ -31,7 +31,9 @@ by_region = df.groupby("region").agg({"revenue": "sum", "order_id": "count"}).re
 by_region["aov"] = by_region["revenue"] / by_region["order_id"]
 print(by_region.sort_values("aov", ascending=False)) # different version used in Lab
 
-plt.bar(region_rev["region"], region_rev["revenue"], color="steelblue")
+plt.bar(region_rev["region"], region_rev["revenue"], color="#006747")
+bars = plt.gca().containers[0]
+plt.bar_label(bars, labels=[f"${v:,.0f}" for v in region_rev["revenue"]], padding=3)
 plt.title("Revenue by Region")
 plt.xlabel("Region")
 plt.ylabel("Revenue")
@@ -50,7 +52,7 @@ df["month"] = df["order_date"].dt.month
 monthly_rev = df.groupby("month")["revenue"].sum()
 print(monthly_rev)
 
-plt.plot(monthly_rev.index, monthly_rev.values, marker="o")
+plt.plot(monthly_rev.index, monthly_rev.values, marker="o", color="#006747")
 plt.xticks(range(1, 13))
 plt.title("Monthly Revenue Trend")
 plt.xlabel("Month")
@@ -78,7 +80,7 @@ print(f"-----Exercise 3-----")
 # plt.savefig("charts/q3_order_distribution.png")
 # plt.show()
 plt.figure(figsize=(8, 5))
-sns.histplot(data=df, x="revenue", bins=20, color="steelblue")
+sns.histplot(data=df, x="revenue", bins=20, color="#006747")
 plt.title("Distribution of Order Revenue")
 plt.xlabel("Order revenue ($)")
 plt.ylabel("Number of orders")
@@ -105,7 +107,7 @@ avg = (
 )
 
 plt.figure(figsize=(9, 6))
-plt.barh(avg["product_category"], avg["revenue"], color="steelblue")
+plt.barh(avg["product_category"], avg["revenue"], color="#006747")
 plt.title("Average Order Size by Product Category")
 plt.xlabel("Average order size ($)")
 plt.ylabel("Product category")
