@@ -34,9 +34,11 @@ print(by_region.sort_values("aov", ascending=False)) # different version used in
 plt.bar(region_rev["region"], region_rev["revenue"], color="#006747")
 bars = plt.gca().containers[0]
 plt.bar_label(bars, labels=[f"${v:,.0f}" for v in region_rev["revenue"]], padding=3)
+plt.gca().yaxis.set_major_formatter(lambda x, pos: f"${x:,.0f}")
 plt.title("Revenue by Region")
 plt.xlabel("Region")
 plt.ylabel("Revenue")
+plt.tight_layout()
 plt.savefig("charts/q1_revenue_by_region.png")
 plt.show()
 print(region_rev)
@@ -54,10 +56,11 @@ print(monthly)
 
 plt.figure(figsize=(10, 5))
 plt.plot(monthly["month"], monthly["revenue"], marker="o", linewidth=2, color="#006747")
+plt.gca().yaxis.set_major_formatter(lambda x, pos: f"${x:,.0f}")
 plt.xticks(range(1, 13))
 plt.title("Monthly Revenue Trend")
 plt.xlabel("Month")
-plt.ylabel("Revenue")
+plt.ylabel("Revenue ($)")
 plt.savefig("charts/q2_monthly_trend.png")
 plt.show()
 
@@ -83,7 +86,13 @@ print(f"-----Exercise 3-----")
 # plt.show()
 plt.figure(figsize=(8, 5))
 ax = sns.histplot(data=df, x="revenue", bins=20, color="#006747")
-ax.bar_label(ax.containers[0], padding=2)
+ax.bar_label(
+    ax.containers[0],
+    labels=[f"{int(v):,}" for v in ax.containers[0].datavalues],
+    padding=2,
+)
+plt.gca().xaxis.set_major_formatter(lambda x, pos: f"${x:,.0f}")
+plt.gca().yaxis.set_major_formatter(lambda y, pos: f"{y:,.0f}")
 plt.title("Distribution of Order Revenue")
 plt.xlabel("Order revenue ($)")
 plt.ylabel("Number of orders")
@@ -112,6 +121,7 @@ avg = (
 plt.figure(figsize=(9, 6))
 bars = plt.barh(avg["product_category"], avg["revenue"], color="#006747")
 plt.bar_label(bars, labels=[f"${v:,.2f}" for v in avg["revenue"]], padding=3)
+plt.gca().xaxis.set_major_formatter(lambda x, pos: f"${x:,.0f}")
 plt.xlim(0, avg["revenue"].max() * 1.15)
 plt.title("Average Order Size by Product Category")
 plt.xlabel("Average order size ($)")
