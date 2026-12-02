@@ -25,7 +25,11 @@ df = pd.read_csv("data/clean_sales.csv")
 
 print(df.head())
 
-region_rev = df.groupby("region")["revenue"].sum().reset_index().sort_values("revenue", ascending=False)
+region_rev = df.groupby("region")["revenue"].sum().reset_index().sort_values("revenue", ascending=False) # different versions used in Lab
+# count counts non-blank values 
+by_region = df.groupby("region").agg({"revenue": "sum", "order_id": "count"}).reset_index()
+by_region["aov"] = by_region["revenue"] / by_region["order_id"]
+print(by_region.sort_values("aov", ascending=False)) # different version used in Lab
 
 plt.bar(region_rev["region"], region_rev["revenue"], color="steelblue")
 plt.title("Revenue by Region")
